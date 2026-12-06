@@ -1,0 +1,47 @@
+/* The rofi theme rofi-apps' screenshots use: Arc-Dark with a monospaced font and flat, dark rows. */
+/* Copy it to ~/.config/rofi/config.rasi, where rofi reads it on every run, rofi-apps' included. */
+
+@theme "Arc-Dark"
+
+configuration {
+	/* rofi-apps pads its columns with spaces, which line up only in a monospaced font. */
+	font: "JetBrains Mono 14";
+}
+
+* {
+	border-color: #6A9FB5;
+	selected-normal-background: #6A9FB5;
+}
+
+window {
+	/* 960px fits 82 characters of the 14-point font, rofi-apps' default --width. */
+	width: 960px;
+	border: 2px;
+	padding: 0;
+	background-color: #181C20;
+}
+
+inputbar {
+	/* The 1ch side padding matches the rows', so typed text lines up with the names below. */
+	padding: 6px 1ch;
+	background-color: #101315;
+}
+
+listview {
+	border: 0;
+	padding: 0;
+}
+
+element {
+	padding: 3px 1ch;
+}
+
+element.normal.normal, element.alternate.normal {
+	background-color: #181C20;
+}
+
+scrollbar {
+	handle-width: 3px;
+	handle-color: #6A9FB5;
+	padding: 0px 0px 0px 3px;
+}
