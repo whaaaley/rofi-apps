@@ -18,7 +18,7 @@ rofi-apps takes `drun`'s place instead. rofi runs it as a script mode: rofi-apps
 
 rofi-apps needs three things on your system:
 
-- **Go 1.21 or later**, to build it. If your Go is older than the version `go.mod` names, Go downloads that version itself, as long as `GOTOOLCHAIN` is left at its default, `auto`.
+- **Go 1.21 or later**, to build it, unless you download a built binary as described below. If your Go is older than the version `go.mod` names, Go downloads that version itself, as long as `GOTOOLCHAIN` is left at its default, `auto`.
 - **rofi**, set to a monospaced font, as [Background](#background) explains. [`rofi/config.rasi`](rofi/config.rasi) is the theme the screenshots use; copy it to `~/.config/rofi/config.rasi` to get the same look. It leaves icons off; add `show-icons: true;` to its `configuration` block to show them.
 - **`gtk-launch`**, which starts the app you pick. On Debian and Ubuntu it is in the `libgtk-3-bin` package.
 
@@ -26,6 +26,8 @@ To install it:
 
 1. Run `go install github.com/whaaaley/rofi-apps@latest`. Go puts the `rofi-apps` program in `$GOBIN`, or in `$GOPATH/bin` when that is unset, which is `~/go/bin` by default. That folder must be on your `PATH`.
 2. Run `rofi -show apps -modi apps:rofi-apps`. rofi opens with the list of apps. Press Escape to close it.
+
+To install without Go, download `rofi-apps-linux-amd64` or `rofi-apps-linux-arm64` from the [latest release](https://github.com/whaaaley/rofi-apps/releases/latest), check it against the release's `checksums.txt` with `sha256sum --check --ignore-missing checksums.txt`, then rename it to `rofi-apps`, make it executable with `chmod +x rofi-apps`, and move it into a folder on your `PATH`, such as `~/.local/bin`.
 
 To build from a clone instead, run `go install .` from the clone's root.
 
@@ -126,7 +128,7 @@ A call with `ROFI_RETV` set to anything other than `0` or `1`, or with `ROFI_RET
   - `cli/`: answers rofi's two calls, listing the rows or launching the chosen app.
 - `scripts/check`: runs the lint and test checks in [Testing instructions](#testing-instructions).
 - `.github/workflows/check.yaml`: runs those checks on every pull request, and before each release.
-- `.github/workflows/release.yaml` and `scripts/ci/create-release.sh`: on every push to `main`, run the checks, then publish a GitHub release tagged `v0.1.<run>`, where `<run>` is the workflow's run number.
+- `.github/workflows/release.yaml`, `scripts/ci/build-binaries.sh` and `scripts/ci/create-release.sh`: on every push to `main`, run the checks, build Linux binaries for amd64 and arm64 with a checksums file, and publish them as a GitHub release tagged `v0.1.<run>`, where `<run>` is the workflow's run number. The build runs without a write token; a separate job with a fresh checkout publishes the files.
 - `docs/`: the screenshots in this README.
 - `rofi/config.rasi`: the rofi theme the screenshots use.
 - `AGENTS.md` and `CLAUDE.md`: links to this README, for coding agents that look for those file names.
@@ -170,4 +172,4 @@ A pull request runs `.github/workflows/check.yaml`. Each push to `main` runs `.g
 
 ## License
 
-rofi-apps is released under the MIT License, copyright 2026 Dustin Dowell. The full license text is in [LICENSE](LICENSE).
+rofi-apps is released under the [MIT license](LICENSE), copyright 2026 Dustin Dowell.

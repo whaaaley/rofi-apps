@@ -1,7 +1,8 @@
 #!/bin/bash
 set -euo pipefail
 
-# Cuts a release once the checks pass, numbered by the workflow run.
+# Cuts a release once the checks pass, numbered by the workflow run, attaching the binaries and
+# checksums the build job left in dist/.
 # GitHub sets GITHUB_RUN_NUMBER on every run, so the tag and the run share one number.
 # The tag is semver, v0.1.<run>, and is never moved or reused, since a module proxy or registry caches each version for good.
 
@@ -18,4 +19,4 @@ NOTES=$(git log ${RANGE:-HEAD} --oneline)
 NOTES=${NOTES:-$(git log -1 HEAD --oneline)}
 
 # The tag goes on the commit the checks ran on, since without --target gh tags the default branch's newest commit.
-gh release create "v0.1.$GITHUB_RUN_NUMBER" --target "$GITHUB_SHA" --title "Release v0.1.$GITHUB_RUN_NUMBER" --notes "$NOTES"
+gh release create "v0.1.$GITHUB_RUN_NUMBER" dist/* --target "$GITHUB_SHA" --title "Release v0.1.$GITHUB_RUN_NUMBER" --notes "$NOTES"
