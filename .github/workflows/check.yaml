@@ -27,9 +27,7 @@ jobs:
           persist-credentials: false
 
       - name: Set up Go
-        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
-        with:
-          go-version-file: go.mod
+        uses: ./.github/actions/go
 
       # gofmt exits 0 whether or not it lists files, so the step fails on any output instead.
       - name: Format
@@ -42,4 +40,4 @@ jobs:
 
       - name: Test
         if: ${{ !cancelled() }}
-        run: go test ./...
+        run: scripts/check test

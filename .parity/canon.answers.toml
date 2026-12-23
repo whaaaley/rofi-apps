@@ -1,0 +1,58 @@
+[files]
+[files.".github/workflows/check.yaml"]
+
+[[files.".github/workflows/check.yaml".191fb39cdac6]]
+why = "rofi-apps has one Linux job that formats, vets and tests; canon's workflow also checks commits, rules and charts, and tests on three systems."
+verdict = "project"
+behavior = "rofi-apps is a rofi script for Linux; canon ships for Linux, macOS and Windows."
+
+[[files.".github/workflows/check.yaml".2309e9e6ca13]]
+why = "rofi-apps has one Linux job that formats, vets and tests; canon's workflow also checks commits, rules and charts, and tests on three systems."
+verdict = "project"
+behavior = "rofi-apps is a rofi script for Linux; canon ships for Linux, macOS and Windows."
+
+[[files.".github/workflows/check.yaml".34062c20fbf1]]
+why = "rofi-apps has one Linux job that formats, vets and tests; canon's workflow also checks commits, rules and charts, and tests on three systems."
+verdict = "project"
+behavior = "rofi-apps is a rofi script for Linux; canon ships for Linux, macOS and Windows."
+
+[[files.".github/workflows/check.yaml".41e813eee9de]]
+why = "rofi-apps has one Linux job that formats, vets and tests; canon's workflow also checks commits, rules and charts, and tests on three systems."
+verdict = "project"
+behavior = "rofi-apps is a rofi script for Linux; canon ships for Linux, macOS and Windows."
+
+[[files.".github/workflows/check.yaml".a2c6a40db4b8]]
+why = "rofi-apps has one Linux job that formats, vets and tests; canon's workflow also checks commits, rules and charts, and tests on three systems."
+verdict = "project"
+behavior = "rofi-apps is a rofi script for Linux; canon ships for Linux, macOS and Windows."
+
+[[files.".github/workflows/check.yaml".da492bf06baf]]
+why = "rofi-apps has one Linux job that formats, vets and tests; canon's workflow also checks commits, rules and charts, and tests on three systems."
+verdict = "project"
+behavior = "rofi-apps is a rofi script for Linux; canon ships for Linux, macOS and Windows."
+
+[[files.".github/workflows/check.yaml".dea805a4b765]]
+why = "rofi-apps has one Linux job that formats, vets and tests; canon's workflow also checks commits, rules and charts, and tests on three systems."
+verdict = "project"
+behavior = "rofi-apps is a rofi script for Linux; canon ships for Linux, macOS and Windows."
+
+[[files.".github/workflows/check.yaml".eb2f0af2c4a3]]
+why = "rofi-apps has one Linux job that formats, vets and tests; canon's workflow also checks commits, rules and charts, and tests on three systems."
+verdict = "project"
+behavior = "rofi-apps is a rofi script for Linux; canon ships for Linux, macOS and Windows."
+
+[[files.".github/workflows/check.yaml".eb3ead66a913]]
+why = "rofi-apps has one Linux job that formats, vets and tests; canon's workflow also checks commits, rules and charts, and tests on three systems."
+verdict = "project"
+behavior = "rofi-apps is a rofi script for Linux; canon ships for Linux, macOS and Windows."
+[files."scripts/check"]
+
+[[files."scripts/check".56be27aa5b23]]
+why = "rofi-apps's script holds only its lint and its tests; canon's also checks its rules, coverage, charts and GitHub page."
+verdict = "project"
+behavior = "rofi-apps is a rofi script for Linux with two checks; canon is a rules tool with seven."
+
+[[files."scripts/check".bf7c8661bc05]]
+why = "rofi-apps's script holds only its lint and its tests; canon's also checks its rules, coverage, charts and GitHub page."
+verdict = "project"
+behavior = "rofi-apps is a rofi script for Linux with two checks; canon is a rules tool with seven."
