@@ -62,7 +62,7 @@ why = "rofi-apps's script holds only its lint and its tests; canon's also checks
 verdict = "project"
 behavior = "rofi-apps is a rofi script for Linux with two checks; canon is a rules tool with seven."
 
-[[files."scripts/check".5efd8bd9d91f]]
+[[files."scripts/check".7fa869c249e8]]
 why = "rofi-apps has the plain form the owner approved: lint, test and cov, each a function; canon's locked script holds four more checks of its own."
 verdict = "project"
 behavior = "rofi-apps is a rofi script for Linux with three checks; canon is a rules tool with seven."
