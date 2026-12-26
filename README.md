@@ -1,5 +1,7 @@
 # rofi-apps
 
+**Your app list in rofi, in columns that line up.**
+
 rofi-apps is a replacement for [rofi](https://github.com/davatorium/rofi)'s `drun` app list. rofi runs it as a script mode, and it lists your installed apps in three columns: the app's name, a tag from its name such as `Script` or `Flatpak`, and its generic name such as `Web Browser`. It shares `drun`'s history, so your most-used apps come first, and passes each app's icon for rofi to show when icons are turned on. Pick a row to launch that app.
 
 ![rofi-apps listing apps in rofi, with tags such as Script, Nix and AppImage in a middle column and generic names right-aligned](docs/launcher.png)
