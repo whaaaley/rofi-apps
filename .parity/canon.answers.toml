@@ -52,12 +52,37 @@ verdict = "project"
 behavior = "rofi-apps is a rofi script for Linux; canon ships for Linux, macOS and Windows."
 [files."scripts/check"]
 
+[[files."scripts/check".48aa0a8d40c7]]
+why = "rofi-apps has the plain form the owner approved: lint, test and cov, each a function; canon's locked script holds four more checks of its own."
+verdict = "project"
+behavior = "rofi-apps is a rofi script for Linux with three checks; canon is a rules tool with seven."
+
 [[files."scripts/check".56be27aa5b23]]
 why = "rofi-apps's script holds only its lint and its tests; canon's also checks its rules, coverage, charts and GitHub page."
 verdict = "project"
 behavior = "rofi-apps is a rofi script for Linux with two checks; canon is a rules tool with seven."
 
-[[files."scripts/check".b0f5d6c4880e]]
-why = "rofi-apps's script holds its lint, its tests and their coverage; canon's also checks its rules, decisions, charts and GitHub page."
+[[files."scripts/check".5efd8bd9d91f]]
+why = "rofi-apps has the plain form the owner approved: lint, test and cov, each a function; canon's locked script holds four more checks of its own."
 verdict = "project"
-behavior = "rofi-apps is a rofi script for Linux; canon ships for Linux, macOS and Windows."
+behavior = "rofi-apps is a rofi script for Linux with three checks; canon is a rules tool with seven."
+
+[[files."scripts/check".a3259f4f406e]]
+why = "rofi-apps has the plain form the owner approved: lint, test and cov, each a function; canon's locked script holds four more checks of its own."
+verdict = "project"
+behavior = "rofi-apps is a rofi script for Linux with three checks; canon is a rules tool with seven."
+
+[[files."scripts/check".a6a1e2603e10]]
+why = "rofi-apps has the plain form the owner approved: lint, test and cov, each a function; canon's locked script holds four more checks of its own."
+verdict = "project"
+behavior = "rofi-apps is a rofi script for Linux with three checks; canon is a rules tool with seven."
+
+[[files."scripts/check".b479d7c12094]]
+why = "rofi-apps has the plain form the owner approved: lint, test and cov, each a function; canon's locked script holds four more checks of its own."
+verdict = "project"
+behavior = "rofi-apps is a rofi script for Linux with three checks; canon is a rules tool with seven."
+
+[[files."scripts/check".bbfc22ecd76a]]
+why = "rofi-apps has the plain form the owner approved: lint, test and cov, each a function; canon's locked script holds four more checks of its own."
+verdict = "project"
+behavior = "rofi-apps is a rofi script for Linux with three checks; canon is a rules tool with seven."

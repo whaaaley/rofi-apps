@@ -1,24 +1,23 @@
 #!/usr/bin/env bash
+# Runs one check by name, such as `scripts/check lint`.
 set -euo pipefail
 
-case "${1:-}" in
-  lint)
-    unformatted=$(gofmt -l .)
-    if [ -n "$unformatted" ]; then
-      echo "gofmt would change:" >&2
-      echo "$unformatted" >&2
-      exit 1
-    fi
-    go vet ./...
-    ;;
-  test)
-    go test ./...
-    ;;
-  cov)
-    go test -cover ./...
-    ;;
-  *)
-    echo "usage: scripts/check lint|test|cov" >&2
-    exit 2
-    ;;
-esac
+lint() {
+  unformatted=$(gofmt -l .)
+  if [[ -n $unformatted ]]; then
+    echo "gofmt would change:" >&2
+    echo "$unformatted" >&2
+    exit 1
+  fi
+  go vet ./...
+}
+
+test() {
+  go test ./...
+}
+
+cov() {
+  go test -cover ./...
+}
+
+"${1:?name a check, such as lint}"

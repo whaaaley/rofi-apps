@@ -9,4 +9,5 @@ for arch in amd64 arm64; do
   CGO_ENABLED=0 GOOS=linux GOARCH=$arch go build -trimpath -o "dist/rofi-apps-linux-$arch" .
 done
 
-(cd dist && sha256sum rofi-apps-* > checksums.txt)
+cd dist
+sha256sum rofi-apps-* > checksums.txt
