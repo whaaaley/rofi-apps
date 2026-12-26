@@ -27,7 +27,9 @@ jobs:
           persist-credentials: false
 
       - name: Set up Go
-        uses: ./.github/actions/go
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
 
       # gofmt exits 0 whether or not it lists files, so the step fails on any output instead.
       - name: Format
