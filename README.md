@@ -133,6 +133,7 @@ A call with `ROFI_RETV` set to anything other than `0` or `1`, or with `ROFI_RET
 - `.github/workflows/release.yaml`, `scripts/ci/build-binaries.sh` and `scripts/ci/create-release.sh`: on every push to `main`, run the checks, build Linux binaries for amd64 and arm64 with a checksums file, and publish them as a GitHub release tagged `v0.1.<run>`, where `<run>` is the workflow's run number. The build runs without a write token; a separate job with a fresh checkout publishes the files.
 - `docs/`: the screenshots in this README.
 - `rofi/config.rasi`: the rofi theme the screenshots use.
+- `canon.toml` and `.canon-shared/`: the rules `canon check` holds the project to, the shared ones word for word as in the sibling projects.
 - `AGENTS.md` and `CLAUDE.md`: links to this README, for coding agents that look for those file names.
 
 ## Testing instructions
