@@ -170,6 +170,7 @@ These were proposed and decided against:
 1. Clone the repository. On the first build, Go downloads the version `go.mod` names if yours is older.
 2. Make your change, and run both checks in [Testing instructions](#testing-instructions) before each commit.
 3. Write each commit message as a [Conventional Commits](https://www.conventionalcommits.org/) subject, such as `fix: keep equal names in discovery order`.
+4. Run `git config core.hooksPath .hooks` once in your clone, so git refuses a message in another form.
 
 A pull request runs `.github/workflows/check.yaml`. Each push to `main` runs `.github/workflows/release.yaml`, which publishes a release tagged `v0.1.<run>` once the checks pass.
 
