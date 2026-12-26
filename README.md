@@ -140,7 +140,7 @@ A call with `ROFI_RETV` set to anything other than `0` or `1`, or with `ROFI_RET
 
 Run the checks from the repository's root. `scripts/check` runs the same checks CI runs:
 
-- `scripts/check lint` fails if `gofmt` would reformat any file, then runs `go vet ./...`.
+- `scripts/check lint` fails if `gofmt` would reformat any file, then runs `go vet ./...` and `canon check`, which needs [canon](https://github.com/whaaaley/canon) installed and does not run in CI.
 - `scripts/check test` runs `go test ./...`.
 
 The tests need no setup. Each one writes its own desktop entries and history file into a temporary folder, and the `cli` tests replace the environment and `gtk-launch` with stand-ins, so the tests never need rofi, open a window or start an app.
