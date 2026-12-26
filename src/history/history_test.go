@@ -1,6 +1,7 @@
 package history
 
 import (
+	"io"
 	"os"
 	"path/filepath"
 	"reflect"
@@ -132,6 +133,44 @@ func TestRecord(t *testing.T) {
 	t.Run("returns an error when the file cannot be written", func(t *testing.T) {
 		if err := Record(filepath.Join(t.TempDir(), "missing", "dir", "rofi3.druncache"), "a.desktop"); err == nil {
 			t.Fatal("got no error, want one")
+		}
+	})
+	t.Run("returns an error and changes nothing when the file cannot be read", func(t *testing.T) {
+		path := filepath.Join(t.TempDir(), "rofi3.druncache")
+		if err := os.Mkdir(path, 0o755); err != nil {
+			t.Fatal(err)
+		}
+
+		if err := Record(path, "a.desktop"); err == nil {
+			t.Fatal("got no error, want one")
+		}
+		if left, err := os.ReadDir(filepath.Dir(path)); err != nil || len(left) != 1 {
+			t.Fatalf("got %v and %v, want only the unread path", left, err)
+		}
+	})
+
+	t.Run("replaces the file whole, keeps its mode and leaves nothing beside it", func(t *testing.T) {
+		path := writeHistory(t, "3 a.desktop\n")
+		if err := os.Chmod(path, 0o600); err != nil {
+			t.Fatal(err)
+		}
+		open, err := os.Open(path)
+		if err != nil {
+			t.Fatal(err)
+		}
+		defer open.Close()
+
+		if err := Record(path, "a.desktop"); err != nil {
+			t.Fatal(err)
+		}
+		if before, err := io.ReadAll(open); err != nil || string(before) != "3 a.desktop\n" {
+			t.Fatalf("a reader that had the file open got %q and %v", before, err)
+		}
+		if info, err := os.Stat(path); err != nil || info.Mode().Perm() != 0o600 {
+			t.Fatalf("got %v and %v, want mode 0600", info, err)
+		}
+		if left, err := os.ReadDir(filepath.Dir(path)); err != nil || len(left) != 1 {
+			t.Fatalf("got %v and %v, want only the history", left, err)
 		}
 	})
 }
